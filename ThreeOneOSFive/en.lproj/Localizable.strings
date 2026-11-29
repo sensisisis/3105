@@ -667,3 +667,25 @@
 "settings.developer_mode_footer" = "Developer Mode adds Files to the main navigation. Files can browse and modify application containers.";
 "wallpaper.package_details" = "Package Details";
 "wallpaper.package_files" = "%lld files";
+
+/* Fax Aura 3105 license gate */
+"license.title" = "Activate Fax Aura 3105";
+"license.subtitle" = "Enter your access key to unlock the app on this device.";
+"license.key_label" = "Access key";
+"license.placeholder" = "Paste your key";
+"license.privacy_note" = "The key is stored in iOS Keychain. Access is checked online and ends when the key expires.";
+"license.activate" = "Activate key";
+"license.verifying" = "Checking key…";
+"license.error.empty" = "Enter an access key.";
+"license.error.paused" = "This key is paused.";
+"license.error.revoked" = "This key has been revoked.";
+"license.error.expired" = "This key has expired.";
+"license.error.invalid" = "The access key is invalid.";
+"license.error.device" = "This key is linked to another device.";
+"license.error.released" = "This device session was released. Enter the key again.";
+"license.error.resume" = "Reconnect to restore the key session.";
+"license.error.denied" = "The license server denied access.";
+"license.error.network" = "Could not reach the license server. Check your connection.";
+"license.error.storage" = "Could not save the secure license session.";
+"license.error.cancelled" = "Activation was cancelled. Try again.";
+"license.error.superseded" = "This activation request was replaced. Try again.";

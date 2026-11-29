@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-2.0-E6753A?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.1-E6753A?style=flat-square">
   <img alt="iOS" src="https://img.shields.io/badge/iOS-17.0–18.7.1%20%7C%2026.0–26.6.1%20%7C%2027%20beta%201–4-222222?style=flat-square">
   <img alt="Swift" src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&logo=swift&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/languages-English%20%7C%20Tiếng%20Việt%20%7C%20简体中文-E6753A?style=flat-square">
@@ -50,6 +50,14 @@
 
 Compared with 1.1.1, version 2.0 turns 3105 from a collection of separate tools into one place to discover, install, and manage content.
 
+## What's new in 2.1 — 3105 license access
+
+- A dedicated activation gate validates keys against the isolated `Aura3105` table and `aura3105_*` RPCs.
+- The supplied Fax Aura panel can create keys for exactly **5 hours (18,000 seconds)**; the timer starts at server-side creation.
+- The app keeps the key in iOS Keychain, binds the session to an installation ID, and revalidates online. A paused, revoked, expired, or unreachable license does not unlock app content.
+- Supabase setup scripts live in [`docs/license-3105`](docs/license-3105). They create a separate table and administrator allowlist and do not edit the other app's `Aura` table or 3106 objects. Run the SQL migration before using the new IPA.
+- The updated IPA build is unsigned and must be signed using the owner's normal installation method.
+
 ## Highlights
 
 - **Repository marketplace** — browse multiple sources and install supported content directly in 3105.
@@ -83,6 +91,7 @@ Unlisted iOS 27 builds are marked unsupported rather than assumed compatible. Th
 - SideStore, AltStore, 3uTools, and LiveContainer are not supported installation paths.
 - The target bundle identifier is intentionally `com.apple.mobile.MobileHouseArrest`; changing it can break the MHA-C2 app-container workflow.
 - The source tree does not contain certificates, provisioning profiles, signed applications, or IPA files; release assets may provide an unsigned IPA.
+- The 3105 license RPCs require the Supabase migration in `docs/license-3105/FaxAura-3105-Keys.sql`; the migration is not run by the app or GitHub build.
 
 ## Project layout
 
@@ -90,7 +99,9 @@ Unlisted iOS 27 builds are marked unsupported rather than assumed compatible. Th
 3105/
 ├── ThreeOneOSFive/          # SwiftUI app, helpers, native bridges, localizations
 ├── ThreeOneOSFive.xcodeproj # Xcode project and 3105 scheme
-└── docs/images/             # Repository artwork and current UI previews
+└── docs/
+    ├── images/              # Repository artwork and current UI previews
+    └── license-3105/        # 3105-only Supabase migration and admin setup template
 ```
 
 ## Security and responsible use

@@ -4,6 +4,7 @@ import UIKit
 @main
 struct ThreeOneOSFiveApp: App {
     @StateObject private var appState = AppState()
+    @StateObject private var licenseSession = LicenseSession()
     @StateObject private var patchDraftCoordinator = PatchDraftCoordinator()
     @StateObject private var fileOperationCoordinator = FileOperationCoordinator()
     @StateObject private var patchStore = PatchProjectStore()
@@ -34,16 +35,28 @@ struct ThreeOneOSFiveApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
-                ContentView()
-                    .environmentObject(appState)
-                    .environmentObject(patchDraftCoordinator)
-                    .environmentObject(fileOperationCoordinator)
-                    .environmentObject(patchStore)
-                    .environmentObject(repositoryStore)
+                if licenseSession.isAuthorized {
+                    ContentView()
+                        .environmentObject(appState)
+                        .environmentObject(patchDraftCoordinator)
+                        .environmentObject(fileOperationCoordinator)
+                        .environmentObject(patchStore)
+                        .environmentObject(repositoryStore)
+                        .environment(\.appLanguage, language)
+                        .environment(\.locale, language.locale)
+                        .opacity(showOnboarding ? 0 : 1)
+                        .allowsHitTesting(!showOnboarding)
+                } else {
+                    LicenseActivationView(
+                        sessionNotice: licenseSession.notice,
+                        isRestoring: licenseSession.isRestoring,
+                        onActivate: { key in await licenseSession.activate(key) }
+                    )
                     .environment(\.appLanguage, language)
                     .environment(\.locale, language.locale)
                     .opacity(showOnboarding ? 0 : 1)
                     .allowsHitTesting(!showOnboarding)
+                }
 
                 if showOnboarding {
                     OnboardingView {
@@ -51,8 +64,10 @@ struct ThreeOneOSFiveApp: App {
                         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) {
                             showOnboarding = false
                         }
-                        appState.detectSupport()
-                        checkForUpdate()
+                        if licenseSession.isAuthorized {
+                            appState.detectSupport()
+                            checkForUpdate()
+                        }
                     }
                     .environment(\.appLanguage, language)
                     .environment(\.locale, language.locale)
@@ -64,7 +79,7 @@ struct ThreeOneOSFiveApp: App {
                     .zIndex(1)
                 }
             }
-            .displayIdentityAttribution(isPresented: $showAttribution, enabled: !showOnboarding)
+            .displayIdentityAttribution(isPresented: $showAttribution, enabled: !showOnboarding && licenseSession.isAuthorized)
             .sheet(isPresented: $showAttribution) {
                 DisplayAttributionSheet()
             }
@@ -80,17 +95,26 @@ struct ThreeOneOSFiveApp: App {
                     }
                 )
             }
+            .task(id: scenePhase) {
+                await licenseSession.runForegroundSession(for: scenePhase)
+            }
             .onAppear {
-                if !showOnboarding {
+                if !showOnboarding && licenseSession.isAuthorized {
                     appState.detectSupport()
                     checkForUpdate()
                 }
             }
+            .onChange(of: licenseSession.isAuthorized) { authorized in
+                guard authorized, !showOnboarding else { return }
+                appState.detectSupport()
+                checkForUpdate()
+            }
             .onChange(of: scenePhase) { phase in
-                guard phase == .active, !showOnboarding else { return }
+                guard phase == .active, !showOnboarding, licenseSession.isAuthorized else { return }
                 appState.detectSupport()
             }
             .onOpenURL { url in
+                guard licenseSession.isAuthorized else { return }
                 patchDraftCoordinator.presentImport(url)
             }
         }

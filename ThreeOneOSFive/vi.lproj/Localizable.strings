@@ -667,3 +667,25 @@
 "settings.developer_mode_footer" = "Chế độ nhà phát triển thêm mục Tệp vào thanh điều hướng chính. Tệp có thể duyệt và chỉnh sửa container ứng dụng.";
 "wallpaper.package_details" = "Chi tiết gói";
 "wallpaper.package_files" = "%lld tệp";
+
+/* Fax Aura 3105 license gate */
+"license.title" = "Kích hoạt Fax Aura 3105";
+"license.subtitle" = "Nhập khóa truy cập để mở ứng dụng trên thiết bị này.";
+"license.key_label" = "Khóa truy cập";
+"license.placeholder" = "Dán khóa của bạn";
+"license.privacy_note" = "Khóa được lưu trong iOS Keychain. Quyền truy cập được xác minh trực tuyến và kết thúc khi khóa hết hạn.";
+"license.activate" = "Kích hoạt khóa";
+"license.verifying" = "Đang kiểm tra khóa…";
+"license.error.empty" = "Nhập khóa truy cập.";
+"license.error.paused" = "Khóa này đã bị tạm dừng.";
+"license.error.revoked" = "Khóa này đã bị thu hồi.";
+"license.error.expired" = "Khóa này đã hết hạn.";
+"license.error.invalid" = "Khóa truy cập không hợp lệ.";
+"license.error.device" = "Khóa này được liên kết với thiết bị khác.";
+"license.error.released" = "Phiên thiết bị đã được giải phóng. Hãy nhập lại khóa.";
+"license.error.resume" = "Kết nối lại để khôi phục phiên khóa.";
+"license.error.denied" = "Máy chủ giấy phép đã từ chối truy cập.";
+"license.error.network" = "Không thể kết nối máy chủ giấy phép. Hãy kiểm tra mạng.";
+"license.error.storage" = "Không thể lưu phiên giấy phép an toàn.";
+"license.error.cancelled" = "Kích hoạt đã bị hủy. Hãy thử lại.";
+"license.error.superseded" = "Yêu cầu kích hoạt đã bị thay thế. Hãy thử lại.";
